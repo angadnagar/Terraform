@@ -1,5 +1,7 @@
 # Terraform
 ## Terraform is a IAC(Infrastructure as Code) tool that helps us to automate full infrastructure 
+<img width="701" height="340" alt="Screenshot 2026-06-30 002710" src="https://github.com/user-attachments/assets/dbaa9d3f-9a63-4274-b656-f3ef9a10b1aa" />
+
 
 # Terraform vs Ansible
 ## Terraform is for provisioning(creating) infrastructure and Ansible is for configuring infrastructure
@@ -41,6 +43,10 @@ resource aws_instance my_instance{
 ## 2. Optional step to validate that tf file is correct or not (terraform validate)
 ## 3. For planning like a dry-run (terraform plan)
 ## 4. For applying our configuration (terrafrom apply)
+
+<img width="577" height="376" alt="Screenshot 2026-07-01 150813" src="https://github.com/user-attachments/assets/e7d15b9f-5c00-4064-8bb3-d88bbb597ab7" />
+<img width="562" height="310" alt="Screenshot 2026-07-01 150844" src="https://github.com/user-attachments/assets/b0f3b705-fcc1-4547-80b6-c42be94ea5c9" />
+
 
 ```yaml
 resource local_file my_file{
