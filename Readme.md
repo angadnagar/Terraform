@@ -141,3 +141,36 @@ output "ec2_public_ip" {
 ```
 
 
+# Terraform state management
+## Terraform manages state by maintaining one state file(terraform.tfstate) in this file all our output, resources are stored here 
+## let suppose we stopped our instance from AWS so it is stopped there but in terraform state file it is showing running only so we need to refresh our terraform state file, terraform refresh is used although terraform apply first refreshes and then apply so generally that is used.
+
+## commands:
+## terrafrom state list: this shows all our state
+## terraform state show <state-name-from-state-list>: this show particular state 
+## terraform state rm <state-name>: if we dont want to maintain any state for that particular state
+
+## if something exist on aws but not exist on terraform then we can import 
+```yaml
+terraform import aws_key_pair.my_key <key-name>
+
+terraform import aws_key_pair.my_key terra-ec2-key
+```
+
+
+
+## if we want to import any ec2 instance or anything which exist on aws but not on terraform
+```yaml
+# we will add new resource for that
+
+resource aws_instance "my_new_instance" {
+    ami = "unknown"
+    instance_type = "unknown"
+}
+
+
+then we can run this
+terraform import aws_instance.my_new_instance <instance id from aws>
+
+this command will search for this instance on aws and in resource block it will import all things
+```
