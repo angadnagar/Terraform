@@ -142,6 +142,8 @@ output "ec2_public_ip" {
 
 
 # Terraform state management
+<img width="624" height="364" alt="Screenshot 2026-07-06 235846" src="https://github.com/user-attachments/assets/2992fdeb-78ab-4a06-a901-d09ec657ae07" />
+
 ## Terraform manages state by maintaining one state file(terraform.tfstate) in this file all our output, resources are stored here 
 ## let suppose we stopped our instance from AWS so it is stopped there but in terraform state file it is showing running only so we need to refresh our terraform state file, terraform refresh is used although terraform apply first refreshes and then apply so generally that is used.
 
