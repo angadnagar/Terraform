@@ -142,7 +142,8 @@ output "ec2_public_ip" {
 
 
 # Terraform state management
-<img width="624" height="364" alt="Screenshot 2026-07-06 235846" src="https://github.com/user-attachments/assets/2992fdeb-78ab-4a06-a901-d09e `c657ae07" />
+<img width="624" height="364" alt="Screenshot 2026-07-06 235846" src="https://github.com/user-attachments/assets/2cddf9ea-c71b-4e07-b648-07eb56f4f1fd" />
+
 
 ## Terraform manages state by maintaining one state file(terraform.tfstate) in this file all our output, resources are stored here 
 ## let suppose we stopped our instance from AWS so it is stopped there but in terraform state file it is showing running only so we need to refresh our terraform state file, terraform refresh is used although terraform apply first refreshes and then apply so generally that is used.
@@ -178,6 +179,8 @@ this command will search for this instance on aws and in resource block it will 
 ```
 
 # Secure state management
+<img width="727" height="377" alt="Screenshot 2026-07-09 001045" src="https://github.com/user-attachments/assets/060b0cf5-8b2a-44f9-9b71-0915b54a89ca" />
+
 ## problems:
 ## 1. we cant commit our state file directly as it contains various important data
 ## 2. If someone else is working and let say he changed the count to 3 in terraform but for my case it is 2 so as we cant commit we dont know that other person changed this from 2 to 3
