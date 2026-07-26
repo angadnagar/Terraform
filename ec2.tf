@@ -54,6 +54,7 @@ resource aws_security_group my_security_group {
 
     tags = {
       Name = "automate-sg"
+      Environment = var.env
     }
 }
 
@@ -66,7 +67,7 @@ resource aws_instance my_instance {
 
     for_each = tomap({
     automate-micro = "t2.micro",
-    automate-medium = "t2.medium"
+    automate-medium = "t2.medium",
     }) # meta argument
 
     depends_on = [ aws_security_group.my_security_group, aws_key_pair.my_key ] # first it will create this then only instance is created
@@ -82,5 +83,6 @@ resource aws_instance my_instance {
 
     tags = {
         Name = each.key
+        Environment = var.env
     }
 }

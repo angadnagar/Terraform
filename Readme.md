@@ -142,7 +142,7 @@ output "ec2_public_ip" {
 
 
 # Terraform state management
-<img width="624" height="364" alt="Screenshot 2026-07-06 235846" src="https://github.com/user-attachments/assets/2992fdeb-78ab-4a06-a901-d09ec657ae07" />
+<img width="624" height="364" alt="Screenshot 2026-07-06 235846" src="https://github.com/user-attachments/assets/2992fdeb-78ab-4a06-a901-d09e `c657ae07" />
 
 ## Terraform manages state by maintaining one state file(terraform.tfstate) in this file all our output, resources are stored here 
 ## let suppose we stopped our instance from AWS so it is stopped there but in terraform state file it is showing running only so we need to refresh our terraform state file, terraform refresh is used although terraform apply first refreshes and then apply so generally that is used.
@@ -176,3 +176,30 @@ terraform import aws_instance.my_new_instance <instance id from aws>
 
 this command will search for this instance on aws and in resource block it will import all things
 ```
+
+# Secure state management
+## problems:
+## 1. we cant commit our state file directly as it contains various important data
+## 2. If someone else is working and let say he changed the count to 3 in terraform but for my case it is 2 so as we cant commit we dont know that other person changed this from 2 to 3
+
+## solution for this problem is to maintain a common file with state locking mechanism
+## we will maintain one s3 bucket with dynamo db table, and in this at one time only one user can access the state file in s3 as lock is acquired and when its done then lock is released and other can access that file
+
+## we will create a remote-infra in which we create s3 bucket and dynamodb and will use this remote infra in terraform.tf of our main files where we are creating resources and then we can remove our tfstate which are locally present as they are synced from s3 with lock
+
+## now if two person try to change something then for the first one lock is acquired and it will not give access to the second one till this lock gets released
+
+# Terraform workspaces and Environment Management
+## important commands
+## terraform workspace list
+## terraform workspace new dev           (this will create new workspace)
+## terraform workspace select default    (used to switch between different workspace)
+
+# Modules
+## this are reusable codes that we can get from Terraform documentation of modules, let say we want to make vpc using modules so we can use the code as template of modules/vpc one from documentation and we can change the values in that template to create vpc, so as in vpc if we want to create it then we need to create 4 to 5 more resources for that but with the help of modules we can easily reuse those templates and we have to just put values in that template code and our vpc is ready, then we can simply run terraform init and it will initialise our module and download module
+## https://registry.terraform.io/modules/terraform-aws-modules/vpc/aws/latest
+
+# Creating our own modules
+# Project - Multi environment Infrastructure with terraform
+## inside terraform-modules-app/infra-app folder we have defined template for ec2,s3 and dynamodb and outside this folder we have created main.tf in which we are using our own module by just passing the variable values that we are using in template and then after terraform init, our module will initialised and we can use this to create a infra with three different environment like dev,staging,production with this module.
+
